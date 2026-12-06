@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abrar Discover</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f2f5fc;
+  margin: 0;
+  text-align: center;
+}
+header {
+  background: #123b80;
+  color: white;
+  padding: 35px 10px;
+}
+h1 { font-size: 35px; }
+input {
+  padding: 14px;
+  width: 75%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button {
+  padding: 13px 20px;
+  background: #2457e6;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+}
+.card {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 400px;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Abrar Discover</h1>
+<p>Discover the World 🌍</p>
+<input id="search" placeholder="Search anything...">
+<button onclick="searchItems()">Search</button>
+</header>
+
+<div id="results">
+<div class="card">USA 🇺🇸 — Discover</div>
+<div class="card">UK 🇬🇧 — Discover</div>
+<div class="card">Canada 🇨🇦 — Discover</div>
+<div class="card">Australia 🇦🇺 — Discover</div>
+<div class="card">Germany 🇩🇪 — Discover</div>
+</div>
+
+<script>
+function searchItems() {
+ let q = document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card => {
+ card.style.display = card.innerText.toLowerCase().includes(q)
+ ? "block" : "none";
+ });
+}
+</script>
+
+</body>
+</html>
